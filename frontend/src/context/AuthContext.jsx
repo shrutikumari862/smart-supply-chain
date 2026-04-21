@@ -16,7 +16,7 @@ export const AuthProvider = ({ children }) => {
   }, []);
 
   const login = async (username, password) => {
-    const res = await fetch('http://localhost:5000/api/auth/login', {
+    const res = await fetch('https://smart-supply-chain-mgg1.onrender.com/api/auth/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ username, password })
@@ -32,7 +32,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   const signup = async (username, password, role, name) => {
-    const res = await fetch('http://localhost:5000/api/auth/signup', {
+    const res = await fetch('https://smart-supply-chain-mgg1.onrender.com/api/auth/signup', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ username, password, role, name })

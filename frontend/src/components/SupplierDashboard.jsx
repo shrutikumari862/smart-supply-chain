@@ -34,13 +34,13 @@ export default function SupplierDashboard() {
   }, [user, navigate]);
 
   const fetchProducts = async () => {
-    const res = await fetch('http://localhost:5000/api/products');
+    const res = await fetch('https://smart-supply-chain-mgg1.onrender.com/api/products');
     const data = await res.json();
     setProducts(data);
   };
 
   const fetchOrders = async () => {
-    const res = await fetch('http://localhost:5000/api/orders');
+    const res = await fetch('https://smart-supply-chain-mgg1.onrender.com/api/orders');
     const data = await res.json();
     setOrders(data);
   };
@@ -56,7 +56,7 @@ export default function SupplierDashboard() {
 
   const handleSaveProduct = async () => {
     const method = editingId ? 'PUT' : 'POST';
-    const url = editingId ? `http://localhost:5000/api/products/${editingId}` : 'http://localhost:5000/api/products';
+    const url = editingId ? `https://smart-supply-chain-mgg1.onrender.com/api/products/${editingId}` : 'https://smart-supply-chain-mgg1.onrender.com/api/products';
     
     await fetch(url, {
       method,
@@ -71,14 +71,14 @@ export default function SupplierDashboard() {
   };
 
   const handleDeleteProduct = async (id) => {
-    await fetch(`http://localhost:5000/api/products/${id}`, { method: 'DELETE' });
+    await fetch(`https://smart-supply-chain-mgg1.onrender.com/api/products/${id}`, { method: 'DELETE' });
     fetchProducts();
   };
 
   const handleUpdateRoute = async () => {
     if (!selectedOrder) return;
     
-    await fetch(`http://localhost:5000/api/orders/${selectedOrder.id}/route`, {
+    await fetch(`https://smart-supply-chain-mgg1.onrender.com/api/orders/${selectedOrder.id}/route`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ customRoute })

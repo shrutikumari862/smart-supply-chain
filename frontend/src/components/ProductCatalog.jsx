@@ -9,7 +9,7 @@ export default function ProductCatalog() {
   const { t } = useLanguage();
 
   useEffect(() => {
-    fetch('http://localhost:5000/api/products')
+    fetch('https://smart-supply-chain-mgg1.onrender.com/api/products')
       .then(res => res.json())
       .then(data => setProducts(data));
   }, []);

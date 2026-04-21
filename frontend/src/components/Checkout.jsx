@@ -22,7 +22,7 @@ export default function Checkout() {
       navigate('/auth');
       return;
     }
-    fetch(`http://localhost:5000/api/products/${id}`)
+    fetch(`https://smart-supply-chain-mgg1.onrender.com/api/products/${id}`)
       .then(res => res.json())
       .then(data => setProduct(data));
   }, [id]);

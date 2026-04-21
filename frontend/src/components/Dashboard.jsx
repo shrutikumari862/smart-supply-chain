@@ -21,7 +21,7 @@ export default function Dashboard() {
       return;
     }
 
-    fetch('http://localhost:5000/api/analytics')
+    fetch('https://smart-supply-chain-mgg1.onrender.com/api/analytics')
       .then(res => res.json())
       .then(data => setAnalytics(data));
   }, [user, navigate]);

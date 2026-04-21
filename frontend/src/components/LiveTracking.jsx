@@ -34,7 +34,7 @@ export default function LiveTracking() {
 
   useEffect(() => {
     const fetchTracking = () => {
-      fetch(`http://localhost:5000/api/tracking/${id}`)
+      fetch(`https://smart-supply-chain-mgg1.onrender.com/api/tracking/${id}`)
         .then(res => {
           if (!res.ok) throw new Error('Tracking ID not found');
           return res.json();

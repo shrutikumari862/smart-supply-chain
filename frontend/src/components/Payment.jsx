@@ -24,7 +24,7 @@ export default function Payment() {
     setLoading(true);
     try {
       // Create order in backend after payment
-      const res = await fetch('http://localhost:5000/api/orders', {
+      const res = await fetch('https://smart-supply-chain-mgg1.onrender.com/api/orders', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
